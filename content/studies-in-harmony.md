@@ -7,7 +7,7 @@ date: 2026-12-10
 toc: true
 ---
 
-*Foreword: I had help from an LLM with the research and some of the writing in this post, and I'm not entirely comfortable with this fact. But I'm a dad with a full-time job and don't speak English natively. So the choice was between getting this post to you now or spending months on it. If you'd like to see more writing that's fully my own, consider [supporting me](https://pierreavdb.substack.com/subscribe).*
+<p class="foreword"><em>Foreword: I had help from an LLM with the research and some of the writing in this post, and I’m not entirely comfortable with this fact. But I’m a dad with a full-time job and don’t speak English natively. So the choice was between getting this post to you now or spending months on it. If you’d like to see more writing that’s fully my own, consider <a href="https://pierreavdb.substack.com/subscribe">supporting me</a>.</em></p>
 
 {{< demo src="demo1-chords" title="Two chords" caption=`Two chords: a major triad, then a cluster of neighboring notes.` >}}
 
