@@ -7,8 +7,6 @@ date: 2026-12-10
 toc: true
 ---
 
-<p class="foreword"><em>Foreword: I had help from an LLM with the research and some of the writing in this post, and I’m not entirely comfortable with this fact. But I’m a dad with a full-time job and don’t speak English natively. So the choice was between getting this post to you now or spending months on it. If you’d like to see more writing that’s fully my own, consider <a href="https://pierreavdb.substack.com/subscribe">supporting me</a>.</em></p>
-
 {{< demo src="demo1-chords" title="Two chords" caption=`Two chords: a major triad, then a cluster of neighboring notes.` >}}
 
 If you grew up with Western music, you probably find the first of these chords pleasant and the second a bit harsh. Most Western listeners agree, and the reaction is so automatic that it feels like a fact about human hearing.
@@ -189,6 +187,8 @@ So where does that leave things? We can be fairly confident that liking harmony 
 For STV, it's a mixed result. Harmony doesn't work as evidence for the theory, and that should worry anyone who has been using it that way, me included. But the deeper version, about the symmetry of the whole brain state, again, hasn't really been tested, and if the sweetness of a chord is learned, there could still be a symmetric brain state that the learning produces. The search for shared ground in valence and aesthetics isn't over either. It just looks more promising to start from reactions that really are universal, like the flinch at a rough sound, than from the ones a culture teaches.
 
 *Thanks to Josh McDermott and Malinda McPherson-McNato, who answered my questions and shared their data.*
+
+<p class="disclaimer"><em>Disclaimer: I had help from an LLM with the research and some of the writing in this post, and I’m not entirely comfortable with this fact. But I’m a dad with a full-time job and don’t speak English natively. So the choice was between getting this post to you now or spending months on it. If you’d like to see more writing that’s fully my own, consider <a href="https://pierreavdb.substack.com/subscribe">supporting me</a>.</em></p>
 
 ---
 

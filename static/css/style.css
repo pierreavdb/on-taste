@@ -364,15 +364,5 @@ details summary{font-family:var(--sans);font-weight:600;cursor:pointer}
 @media (max-width:520px){
   .article-title-page{font-size:clamp(2.6rem,15vw,6rem)}
 }
-/* Foreword: smaller and quieter, with no drop cap; the drop cap moves to the first real paragraph */
-article>p.foreword{font-size:.88em;line-height:1.6;color:var(--muted)}
-article>p.foreword::first-letter{float:none;font-size:inherit;line-height:inherit;margin:0;font-weight:inherit;font-family:inherit}
-article>p.foreword+figure+p::first-letter,
-article>p.foreword+p::first-letter{
-  font-size:3.1em;
-  float:left;
-  line-height:0.9;
-  margin:0.05em 0.12em 0 0;
-  font-weight:700;
-  font-family:var(--serif);
-}
+/* Disclaimer note at the end of a post: smaller and quieter, no drop cap */
+article>p.disclaimer{font-size:.88em;line-height:1.6;color:var(--muted)}
