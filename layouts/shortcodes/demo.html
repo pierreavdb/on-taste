@@ -1,0 +1,6 @@
+{{/* A listening demo from static/demos/, sized to its content by /js/demos.js.
+     Usage: {{< demo src="demo1-chords" title="Two chords" caption="Markdown caption" >}} */}}
+<figure class="demo">
+  <iframe class="demo-frame" src="/demos/{{ .Get "src" }}.html" title="{{ .Get "title" | default "Listening demo" }}" loading="lazy" scrolling="no"></iframe>
+  {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

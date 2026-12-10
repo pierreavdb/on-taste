@@ -540,3 +540,4 @@ This way, both individuals and societies can ascend to more refined pleasures. A
 <p class="read-more-label">Read more</p>
 
 - [Toward a theory of aesthetic valence](https://pierreavdb.substack.com/p/toward-a-theory-of-aesthetic-valence)
+- [Studies in harmony](/studies-in-harmony/)
