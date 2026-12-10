@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 2: harmonics</title>
+<meta name="claude:search" content="A minimal listening widget: a pure tone, then its harmonics added one at a time, shown as a row of bars that fill in as each one sounds. Synthesized live in the browser.">
+<style>
+/* VOICE a bare widget embedded in a blog post
+   IDEA a harmonic ladder: one bar per harmonic, height = strength
+   PICTURE ten bars, grey until that harmonic is sounding
+   COLOUR page ground, ink, one blue for what is sounding
+   TYPE system sans
+   LAYOUT bars across the width, one button beneath */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--ink2:light-dark(#5b6068,#a9aeb5);--off:light-dark(#e4e7eb,#2a2e34);--on:light-dark(#2346d8,#6f8cff);--onink:light-dark(#ffffff,#0c1020)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 15px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif}
+.w{display:flex;flex-direction:column;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));max-width:560px;margin:0 auto}
+.lg{margin:0;font-size:13px;font-weight:500;line-height:1.45;color:var(--ink2);text-align:center}
+.l{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.r{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.r i{width:100%;max-width:32px;border-radius:4px 4px 1px 1px;background:var(--off)}
+.r.on i{background:var(--on)}
+.r span{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.r.on span{color:var(--ink)}
+button{font:inherit;min-height:44px;border-radius:999px;border:1px solid var(--on);background:var(--on);color:var(--onink);cursor:pointer}
+button[aria-pressed=true]{background:var(--bg);color:var(--on)}
+button[aria-pressed=true] .t{display:none}
+button[aria-pressed=false] .s{display:none}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:360px){.l{gap:3px}}
+@media (prefers-reduced-motion:no-preference){.r i{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="l" id="l" aria-hidden="true"></div>
+  <p class="lg">Each bar is one harmonic: 1×, 2×, 3×… the frequency of the tone.</p>
+  <button type="button" id="p" aria-pressed="false" aria-label="Play a pure tone, then add its harmonics one at a time"><span class="t">Play</span><span class="s">Stop</span></button>
+</div>
+<script>
+{
+// A 440 Hz sine, then harmonics 2..10 (amplitude 1/k) fading in one every 0.8 s. Nothing else changes,
+// so the sound gets about 2 dB louder by the end. 440 Hz rather than middle C so phone speakers can play the pure tone.
+const F0 = 440, NH = 10, AMP = Array.from({length: NH}, (_, k) => 1 / (k + 1));
+const LEVEL = 0.1, POWER = AMP.reduce((s, a) => s + a * a / 2, 0), G = LEVEL / Math.sqrt(POWER);
+const FIRST = 1.6, STEP = 0.8, TIMES = AMP.map((_, k) => k ? FIRST + (k - 1) * STEP : 0), END = TIMES[NH - 1] + 2;
+const l = document.getElementById('l'), btn = document.getElementById('p');
+l.innerHTML = AMP.map((a, k) => `<div class="r"><i style="height:${Math.round(a * 100)}%"></i><span>${k + 1}×</span></div>`).join('');
+const rows = [...l.children], light = n => rows.forEach((r, i) => r.classList.toggle('on', i < n));
+
+let ctx, cur = null;
+function stop() {
+  if (!cur) return;
+  const c = cur, t = ctx.currentTime; cur = null;
+  c.g.forEach(g => { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .05); });
+  c.o.forEach(o => { try { o.stop(t + .06); } catch (e) {} });
+  c.timers.forEach(clearTimeout); light(0); btn.setAttribute('aria-pressed', 'false');
+}
+function play() {
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  const t0 = ctx.currentTime + .05, c = {o: [], g: [], timers: []};
+  AMP.forEach((a, k) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + TIMES[k];
+    o.frequency.value = F0 * (k + 1);
+    g.gain.setValueAtTime(0, t0); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a * G, t + .04);
+    g.gain.setValueAtTime(a * G, t0 + END); g.gain.linearRampToValueAtTime(0, t0 + END + .3);
+    o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + END + .35);
+    c.o.push(o); c.g.push(g);
+    c.timers.push(setTimeout(() => light(k + 1), (t - ctx.currentTime) * 1000));
+  });
+  c.timers.push(setTimeout(() => { if (cur === c) { cur = null; light(0); btn.setAttribute('aria-pressed', 'false'); } }, (END + .4) * 1000));
+  cur = c; btn.setAttribute('aria-pressed', 'true');
+}
+btn.addEventListener('click', () => { const was = !!cur; stop(); if (!was) play(); });
+}
+</script>
+</body>
+</html>

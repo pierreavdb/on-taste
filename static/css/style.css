@@ -344,3 +344,25 @@ thead th{text-align:left;color:#0a0a0a;background:#fafafa;font-weight:600}
 .footer a:hover {
   text-decoration: underline;
 }
+
+/* ---------- Listening demos (Studies in harmony) ---------- */
+figure.demo{margin:2rem auto;max-width:640px}
+article iframe.demo-frame{
+  width:100%!important;
+  max-width:100%;
+  height:var(--h,260px)!important;
+  aspect-ratio:auto;
+  margin:0 auto;
+  border:0;
+}
+article{min-width:0;overflow-wrap:break-word}
+.table-scroll{overflow-x:auto}
+.table-scroll table{min-width:560px}
+details{margin:1.05em 0}
+details summary{font-family:var(--sans);font-weight:600;cursor:pointer}
+/* Longer page titles fit on phones (the home title keeps its size) */
+@media (max-width:520px){
+  .article-title-page{font-size:clamp(2.6rem,15vw,6rem)}
+}
+/* Disclaimer note at the end of a post: smaller and quieter, no drop cap */
+article>p.disclaimer{font-size:.88em;line-height:1.6;color:var(--muted)}
