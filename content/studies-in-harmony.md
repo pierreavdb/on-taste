@@ -131,6 +131,11 @@ So far, we’ve mostly talked about mechanisms to get to a feeling of like/disli
 
 But the evidence can narrow down where the symmetry would have to be. There are four candidates: the sound, the ear’s encoding of it, the brain as a whole, and the experience itself. They roughly follow [Gómez-Emilsson's own map](https://qri.org/blog/symmetry-theory-of-valence-2020), which expects symmetry "all across the board" in pleasant states.
 
+<figure>
+  <img src="/images/harmony/qri-stv-slide21.png" alt="QRI diagram with five linked boxes: stimuli, endogenous bodily state, CNS state, formalism, and phenomenology of valence. Above each are the features or measurements that could show its symmetry, such as EEG coherence for the CNS state." class="img-full">
+  <figcaption>Gómez-Emilsson’s map of where symmetry could show up. Slide from <a href="https://qri.org/blog/symmetry-theory-of-valence-2020">QRI’s 2020 overview</a>.</figcaption>
+</figure>
+
 The first is the **sound** itself. The 2020 STV overview calls the symmetry of the stimulus "the leading factor" in how pleasant the resulting state is. For blend, that doesn't hold up: the Tsimané hear the same regular sound waves as Americans and don't prefer them. We can be fairly confident about this.
 
 The second is the **ear**, or more exactly the way the auditory system represents a sound. Maybe what matters isn't the sound wave but how cleanly the brain encodes it. It’s an idea I talked about in *On Taste*, which leaned on [Bidelman and Krishnan's (2009)](https://doi.org/10.1523/JNEUROSCI.3900-09.2009) finding that consonant intervals produce stronger, more regular responses in the auditory brainstem.
