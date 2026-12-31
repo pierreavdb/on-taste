@@ -40,7 +40,7 @@ Two neighboring keys on a piano, an interval called the minor second, are close 
 The other candidate is blend. (The technical term is harmonicity, but I'll use blend here.) Take two notes where one vibrates exactly twice as fast as the other. That's an octave (like a C and the next C up on a piano). Every harmonic of the higher note lands exactly on a harmonic of the lower one, so together they look like the harmonics of a single lower note, and the ear tends to hear them as one sound. A fifth, where one note vibrates one and a half times as fast as the other, fits almost as well. The minor second, our rough example from before, also hardly fits at all: its harmonics land all over the place.
 
 <figure>
-  <img src="/images/harmony/muller-fmp-fig5-3.png" alt="Table of the thirteen intervals from unison to octave, with their size in semitones and their frequency ratios in just intonation and Pythagorean tuning. The octave is 1:2, the fifth 2:3, the minor second 15:16." class="img-full">
+  <img src="/images/harmony/muller-fmp-fig5-3.png" alt="Table of the thirteen intervals from unison to octave, with their size in semitones and their frequency ratios in just intonation and Pythagorean tuning. The octave is 1:2, the fifth 2:3, the minor second 15:16." class="img-full" style="width:340px">
   <figcaption>The main intervals and their frequency ratios. Source: <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C5/C5S1_Intervals.html">Meinard Müller</a>.</figcaption>
 </figure>
 
@@ -59,8 +59,8 @@ In [QRI's 2020 STV overview](https://qri.org/blog/symmetry-theory-of-valence-202
 For a long time, the pleasantness of consonance was treated as a fact about human hearing. Pythagoras tied it to simple number ratios, Helmholtz to roughness, and infant studies seemed to show it from birth. The catch is that nearly everyone ever tested grew up surrounded by Western harmony. To know whether the preference is built in, you need listeners who didn't.
 
 <figure>
-  <img src="/images/harmony/tsimane-experiment-2016.jpg" alt="A man wearing headphones sits at a wooden table, listening to sounds, across from a researcher with a laptop." class="img-large">
-  <figcaption>A participant in the 2016 study rates sounds in a Bolivian rainforest village. Photo: <a href="https://news.mit.edu/2016/music-tastes-cultural-not-hardwired-brain-0713">Alan Schultz</a>.</figcaption>
+  <img src="/images/harmony/tsimane-experiment.jpg" alt="A Tsimané woman wrapped in a brightly patterned blanket, wearing headphones, sits at a microphone across a small table from a researcher with a laptop." class="img-large">
+  <figcaption>A Tsimané participant in a musical pitch experiment. Photo: <a href="https://www.eurekalert.org/multimedia/919520">Josh McDermott</a>.</figcaption>
 </figure>
 
 The Tsimané are an Indigenous people of the Bolivian Amazon. When the MIT hearing researcher Josh McDermott and his colleagues worked with them in the mid-2010s, many of their villages had very little contact with Western music. Tsimané songs are traditionally sung by one person at a time, usually without instruments. The Tsimané aren't musically naive; their musical diet is just very different from ours.
