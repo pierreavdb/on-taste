@@ -40,7 +40,7 @@ Two neighboring keys on a piano, an interval called the minor second, are close 
 The other candidate is blend. (The technical term is harmonicity, but I'll use blend here.) Take two notes where one vibrates exactly twice as fast as the other. That's an octave (like a C and the next C up on a piano). Every harmonic of the higher note lands exactly on a harmonic of the lower one, so together they look like the harmonics of a single lower note, and the ear tends to hear them as one sound. A fifth, where one note vibrates one and a half times as fast as the other, fits almost as well. The minor second, our rough example from before, also hardly fits at all: its harmonics land all over the place.
 
 <figure>
-  <img src="/images/harmony/muller-fmp-fig5-3.png" alt="Table of the thirteen intervals from unison to octave, with their size in semitones and their frequency ratios in just intonation and Pythagorean tuning. The octave is 1:2, the fifth 2:3, the minor second 15:16." class="img-medium">
+  <img src="/images/harmony/muller-fmp-fig5-3.png" alt="Table of the thirteen intervals from unison to octave, with their size in semitones and their frequency ratios in just intonation and Pythagorean tuning. The octave is 1:2, the fifth 2:3, the minor second 15:16." class="img-full">
   <figcaption>The main intervals and their frequency ratios. Source: <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C5/C5S1_Intervals.html">Meinard Müller</a>.</figcaption>
 </figure>
 
