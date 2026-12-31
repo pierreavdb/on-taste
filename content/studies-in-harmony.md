@@ -40,8 +40,8 @@ Two neighboring keys on a piano, an interval called the minor second, are close 
 The other candidate is blend. (The technical term is harmonicity, but I'll use blend here.) Take two notes where one vibrates exactly twice as fast as the other. That's an octave (like a C and the next C up on a piano). Every harmonic of the higher note lands exactly on a harmonic of the lower one, so together they look like the harmonics of a single lower note, and the ear tends to hear them as one sound. A fifth, where one note vibrates one and a half times as fast as the other, fits almost as well. The minor second, our rough example from before, also hardly fits at all: its harmonics land all over the place.
 
 <figure>
-  <img src="/images/harmony/muller-fmp-fig5-4.png" alt="The first sixteen harmonics of a low C written as notes on a staff. Arrows mark the intervals between them: the octave between harmonics 1 and 2, the fifth between 2 and 3, and so on up to the minor second between 15 and 16." class="img-full">
-  <figcaption>The harmonics of a single note, and the intervals between them. Figure 5.4 from <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C5/C5S1_Intervals.html">Meinard Müller, FMP Notebooks</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</figcaption>
+  <img src="/images/harmony/muller-fmp-fig5-3.png" alt="Table of the thirteen intervals from unison to octave, with their size in semitones and their frequency ratios in just intonation and Pythagorean tuning. The octave is 1:2, the fifth 2:3, the minor second 15:16." class="img-medium">
+  <figcaption>The main intervals and their frequency ratios. Source: <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C5/C5S1_Intervals.html">Meinard Müller</a>.</figcaption>
 </figure>
 
 Blend matters even within a single note. Nudge each harmonic of a normal note slightly off its exact multiple, and it starts to sound like a bell or an out-of-tune piano. It's barely rough, because the harmonics are still far apart, but Western listeners reliably like it less than the normal version.
@@ -59,8 +59,8 @@ In [QRI's 2020 STV overview](https://qri.org/blog/symmetry-theory-of-valence-202
 For a long time, the pleasantness of consonance was treated as a fact about human hearing. Pythagoras tied it to simple number ratios, Helmholtz to roughness, and infant studies seemed to show it from birth. The catch is that nearly everyone ever tested grew up surrounded by Western harmony. To know whether the preference is built in, you need listeners who didn't.
 
 <figure>
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Ind%C3%ADgenas_Tsimanes_pescando_sobre_el_atardecer.jpg/960px-Ind%C3%ADgenas_Tsimanes_pescando_sobre_el_atardecer.jpg" alt="Tsimané people fishing from a riverbank at sunset" class="img-large">
-  <figcaption>Tsimané fishing at sunset. Photo: <a href="https://commons.wikimedia.org/wiki/File:Ind%C3%ADgenas_Tsimanes_pescando_sobre_el_atardecer.jpg">Luis Enrique Poggi Montalvo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
+  <img src="/images/harmony/tsimane-experiment-2016.jpg" alt="A man wearing headphones sits at a wooden table, listening to sounds, across from a researcher with a laptop." class="img-large">
+  <figcaption>A participant in the 2016 study rates sounds in a Bolivian rainforest village. Photo: <a href="https://news.mit.edu/2016/music-tastes-cultural-not-hardwired-brain-0713">Alan Schultz</a>.</figcaption>
 </figure>
 
 The Tsimané are an Indigenous people of the Bolivian Amazon. When the MIT hearing researcher Josh McDermott and his colleagues worked with them in the mid-2010s, many of their villages had very little contact with Western music. Tsimané songs are traditionally sung by one person at a time, usually without instruments. The Tsimané aren't musically naive; their musical diet is just very different from ours.
@@ -133,7 +133,7 @@ But the evidence can narrow down where the symmetry would have to be. There are 
 
 <figure>
   <img src="/images/harmony/qri-stv-slide21.png" alt="QRI diagram with five linked boxes: stimuli, endogenous bodily state, CNS state, formalism, and phenomenology of valence. Above each are the features or measurements that could show its symmetry, such as EEG coherence for the CNS state." class="img-full">
-  <figcaption>Gómez-Emilsson’s map of where symmetry could show up. Slide from <a href="https://qri.org/blog/symmetry-theory-of-valence-2020">QRI’s 2020 overview</a>.</figcaption>
+  <figcaption>Gómez-Emilsson’s map of where symmetry could show up. Source: <a href="https://qri.org/blog/symmetry-theory-of-valence-2020">QRI</a>.</figcaption>
 </figure>
 
 The first is the **sound** itself. The 2020 STV overview calls the symmetry of the stimulus "the leading factor" in how pleasant the resulting state is. For blend, that doesn't hold up: the Tsimané hear the same regular sound waves as Americans and don't prefer them. We can be fairly confident about this.
@@ -164,7 +164,7 @@ But why would this dislike be built in? The best explanation I found is that rou
 
 <figure>
   <img src="/images/harmony/taffou2021-fig1.png" alt="Two diagrams of the experiment. Top: timeline of a trial, with a three-second sound and a touch at one of seven moments. Bottom: a listener seen from above, with a sound approaching from five meters away, behind and to the left, while the left hand is touched." class="img-large">
-  <figcaption>How Taffou and colleagues tested it: a sound approaches from behind while the listener reacts to a touch on the hand. Figure 1 from <a href="https://doi.org/10.1038/s41598-020-79767-0">Taffou, Suied &amp; Viaud-Delmon (2021)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+  <figcaption>A sound approaches from behind while the listener reacts to a touch on the hand. Source: <a href="https://doi.org/10.1038/s41598-020-79767-0">Taffou et al. 2021</a>.</figcaption>
 </figure>
 
 {{< demo src="demo6-scream" title="A rough cry and a smooth one" caption=`A scream-like rough cry, and a smooth one.` >}}
