@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 4: nudged harmonics</title>
+<meta name="claude:search" content="A minimal listening widget: a normal note and the same note with its harmonics nudged slightly off their exact multiples. Each is drawn as a comb of lines, evenly spaced for the normal note and uneven for the nudged one, with a play button under each. Synthesized live in the browser.">
+<style>
+/* VOICE a bare widget embedded in a blog post
+   IDEA a comb: a note's harmonics as evenly spaced teeth, and the same comb bent out of line
+   PICTURE faint guide lines at exact multiples; the note's harmonics as blue teeth on or off them
+   COLOUR page ground, ink, one blue for the harmonics
+   TYPE system sans
+   LAYOUT two combs side by side at every width, each with its button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--guide:light-dark(#d5d9de,#3a3f46);--dim:light-dark(#9aaaf0,#3c4c8c);--on:light-dark(#2346d8,#6f8cff);--onink:light-dark(#ffffff,#0c1020);--ink2:light-dark(#5b6068,#a9aeb5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 15px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif}
+.w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,16px);padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));max-width:560px;margin:0 auto}
+.c{display:flex;flex-direction:column;gap:10px}
+.lg{margin:0;font-size:13px;font-weight:500;line-height:1.45;color:var(--ink2);text-align:center;grid-column:1/-1}
+svg{width:100%;height:auto;display:block}
+.g{stroke:var(--guide);stroke-width:1;stroke-dasharray:2 3}
+.h{stroke:var(--dim);stroke-width:4;stroke-linecap:round}
+.playing .h{stroke:var(--on)}
+button{font:inherit;min-height:44px;border-radius:999px;border:1px solid var(--on);background:var(--on);color:var(--onink);cursor:pointer}
+button[aria-pressed=true]{background:var(--bg);color:var(--on)}
+button[aria-pressed=true] .p{display:none}
+button[aria-pressed=false] .x{display:none}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.h{transition:stroke .15s}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="c" id="n1"><svg viewBox="0 0 220 90" aria-hidden="true"></svg><button type="button" aria-pressed="false" aria-label="Play the normal note"><span class="p">Normal</span><span class="x">Stop</span></button></div>
+  <div class="c" id="n2"><svg viewBox="0 0 220 90" aria-hidden="true"></svg><button type="button" aria-pressed="false" aria-label="Play the note with nudged harmonics"><span class="p">Nudged</span><span class="x">Stop</span></button></div>
+  <p class="lg">Dashed lines: exact multiples of the note.</p>
+</div>
+<script>
+{
+// The note: middle C plus its first nine harmonics, falling 14 dB per octave, same envelope for both versions
+// (the note recipe of McDermott et al. 2016). In the nudged version the lowest tone stays put and each
+// harmonic moves up or down by half to one semitone (shifts as in the McPherson-McNato et al. 2025
+// inharmonic notes). Same partial levels, so the two versions have the same rms level.
+const F0 = 261.63, NH = 10, DUR = 2.5;
+const AMP = Array.from({length: NH}, (_, k) => Math.pow(10, -14 * Math.log2(k + 1) / 20));
+const NUDGE = [0, 0.75, 0.5, -0.5, 1, -1, 0.75, -0.75, 0.5, -0.5];        // semitones, harmonic 1..10
+const NOTES = {
+  n1: AMP.map((a, k) => [F0 * (k + 1), a]),
+  n2: AMP.map((a, k) => [F0 * (k + 1) * Math.pow(2, NUDGE[k] / 12), a]),
+};
+const LEVEL = 0.1, PEAK = LEVEL / Math.sqrt(AMP.reduce((s, a) => s + a * a / 2, 0));
+
+// Picture: frequency left to right; dashed guides at exact multiples; tooth height on a 60 dB scale.
+const X = f => 10 + (f / F0 - 0.5) / (NH + 0.2) * 205, BASE = 86, TOP = 6;
+for (const id in NOTES) {
+  let s = '';
+  for (let k = 1; k <= NH; k++) s += `<line class="g" x1="${X(F0 * k)}" x2="${X(F0 * k)}" y1="${TOP}" y2="${BASE}"/>`;
+  NOTES[id].forEach(([f, a]) => { const db = 20 * Math.log10(a), y = BASE - (BASE - TOP) * Math.max(.08, 1 + db / 60);
+    s += `<line class="h" x1="${X(f)}" x2="${X(f)}" y1="${y}" y2="${BASE}"/>`; });
+  document.querySelector(`#${id} svg`).innerHTML = s;
+}
+
+let ctx, cur = null;
+function done(c) { c.el.classList.remove('playing'); c.btn.setAttribute('aria-pressed', 'false'); }
+function stop() {
+  if (!cur) return;
+  const c = cur, t = ctx.currentTime; cur = null;
+  c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0, t + .05);
+  c.o.forEach(o => { try { o.stop(t + .06); } catch (e) {} });
+  clearTimeout(c.timer); done(c);
+}
+function play(id, btn) {
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  const t = ctx.currentTime + .03, g = ctx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(PEAK, t + .02);
+  g.gain.setTargetAtTime(0, t + .02, 0.9);                                  // struck-string decay
+  g.gain.setValueAtTime(PEAK * Math.exp(-(DUR - .02) / 0.9), t + DUR); g.gain.linearRampToValueAtTime(0, t + DUR + .2);
+  g.connect(ctx.destination);
+  const o = NOTES[id].map(([f, a]) => { const v = ctx.createOscillator(), va = ctx.createGain();
+    v.frequency.value = f; va.gain.value = a; v.connect(va); va.connect(g); v.start(t); v.stop(t + DUR + .25); return v; });
+  const el = document.getElementById(id), c = {g, o, el, btn};
+  el.classList.add('playing'); btn.setAttribute('aria-pressed', 'true');
+  c.timer = setTimeout(() => { if (cur === c) { cur = null; done(c); } }, (DUR + .25) * 1000);
+  cur = c;
+}
+document.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  const mine = cur && cur.btn === b; stop(); if (!mine) play(b.parentElement.id, b);
+}));
+}
+</script>
+</body>
+</html>

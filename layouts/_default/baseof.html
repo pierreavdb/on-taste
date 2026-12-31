@@ -4,12 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ if .Title }}{{ .Title }} – {{ end }}{{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ .Site.Params.description }}">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <link rel="canonical" href="https://on-taste.xyz{{ .RelPermalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:url" content="https://on-taste.xyz{{ .RelPermalink }}">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
   <!-- Favicon: using site's Venus image -->
   <link rel="icon" href="/images/venus.jpg" type="image/jpeg">
   <link rel="shortcut icon" href="/images/venus.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="/images/venus.jpg">
-  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 </head>
 <body>
   <div class="container">
@@ -19,5 +24,6 @@
   <p>© 2025 Pierre Vandenberghe</p>
 </footer>
   <script src="/js/toc.js" defer></script>
+  {{ if .HasShortcode "demo" }}<script src="/js/demos.js" defer></script>{{ end }}
 </body>
 </html>
